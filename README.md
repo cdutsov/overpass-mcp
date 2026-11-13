@@ -102,6 +102,7 @@ This repository is also an [Agent Plugin](https://agent-plugins.org): `plugin.js
 |---|---|---|
 | `overpass_query` | Runs an Overpass QL or XML query on the full planet. The answer starts with counts and the date of the data, then one element per line. Answers over 30,000 characters are cut and can be read in parts with `offset`. | 1 request |
 | `overpass_examples` | Finds tested example queries for a topic, from a cookbook of 99 queries. | free |
+| `overpass_tags` | World counts of a key or tag, its most used values and the tags found with it. Words such as "charging station" find their tags (presets of the iD editor). | free |
 | `geocode_search` | Places, addresses and points of interest by name, in English, German or French, with an `overpass_area_id` for searching inside that place. | 1 geocoding request |
 | `geocode_reverse` | The address, street, city or country at a point. | 1 geocoding request |
 | `elevation_points` | Heights of points: a 2 m grid in Switzerland and Liechtenstein (swissALTI3D), a 30 m grid elsewhere on land (Copernicus), depths at sea (GEBCO). | 1 lookup per point |
@@ -109,6 +110,8 @@ This repository is also an [Agent Plugin](https://agent-plugins.org): `plugin.js
 | `account_status` | Plan, use this month and the date of the data. | free |
 
 All tools only read data. Overpass queries through MCP stop after 120 s at most.
+
+In Claude and ChatGPT, the results of `overpass_query` also show on a map. Its tiles count on the map tiles of the plan of the account, like those of the map API.
 
 ## Example questions
 
