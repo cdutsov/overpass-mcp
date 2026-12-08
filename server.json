@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ch.overpass/overpass",
   "title": "overpass.ch",
-  "description": "Overpass API on the full planet with history, plus geocoding and elevation. Needs an account.",
-  "version": "1.3.0",
+  "description": "Overpass API on the full planet with history, geocoding, elevation and routing. Needs an account.",
+  "version": "1.4.0",
   "websiteUrl": "https://overpass.ch/guides/overpass-mcp-server",
   "repository": {"url": "https://github.com/cdutsov/overpass-mcp", "source": "github"},
   "icons": [

@@ -2,7 +2,7 @@
 
 [![mcptry](https://mcptry.com/badge/ch.overpass/overpass)](https://mcptry.com/servers/ch.overpass/overpass) [![overpass.ch MCP on mcprush](https://mcprush.com/badge/overpass-ch-mcp/score.svg?theme=light)](https://mcprush.com/to/overpass-ch-mcp?ref=badge) [![SSL: overpass.ch](https://certnudge.dev/badge/overpass.ch.svg)](https://certnudge.dev/?ref=badge)
 
-Hosted Overpass API with an MCP server. AI assistants connected to it query OpenStreetMap data for the whole planet, find places by name, look up heights, and answer from current data.
+Hosted Overpass API with an MCP server. AI assistants connected to it query OpenStreetMap data for the whole planet, find places by name, look up heights, plan routes, and answer from current data.
 
 The data covers every street, shop, building and place mapped in OpenStreetMap and is updated every minute. The Medium and Large plans can also query the map at a past date, back to September 2012.
 
@@ -108,16 +108,20 @@ This repository is also an [Agent Plugin](https://agent-plugins.org): `plugin.js
 | `geocode_reverse` | The address, street, city or country at a point. | 1 geocoding request |
 | `elevation_points` | Heights of points: a 2 m grid in Switzerland and Liechtenstein (swissALTI3D), a 30 m grid elsewhere on land (Copernicus), depths at sea (GEBCO). | 1 lookup per point |
 | `elevation_profile` | Distance, ascent, descent and heights along a path. | 1 lookup per sample |
-| `account_status` | Plan, use this month and the date of the data. | free |
+| `routing_route` | Route between points by car, truck, bicycle or on foot: distance, time and turn-by-turn instructions in English, German or French. `optimize_order` puts the stops in the fastest order; `avoid` leaves out tolls, highways or ferries. | 1 routing request, more for many points or long routes |
+| `routing_matrix` | Travel time and distance from each source to each target. | 1 routing request per 4 pairs |
+| `routing_isochrone` | The area reachable within a travel time or distance, up to 4 contours, each with its area in km² and a `(poly:"…")` filter for `overpass_query`. | (minutes/10)² routing requests |
+| `account_status` | Plan, use this month, routing limits and the date of the data. | free |
 
 All tools only read data. Overpass queries through MCP stop after 120 s at most.
 
-In Claude and ChatGPT, the results of `overpass_query` also show on a map. Its tiles count on the map tiles of the plan of the account, like those of the map API.
+In Claude and ChatGPT, the results of `overpass_query`, routes and reachable areas also show on a map. Its tiles count on the map tiles of the plan of the account, like those of the map API.
 
 ## Example questions
 
 - How many pharmacies in Zürich are within 200 m of a tram stop?
 - Which mountain huts in Valais lie above 2,500 m?
+- Which cafés in Bern can I reach within a 10-minute walk from the station?
 - List every EV charger in the canton of Bern with operator and power, as a table.
 - How many cafés did Lausanne have in 2015, and how many today? (Medium and Large plans)
 
